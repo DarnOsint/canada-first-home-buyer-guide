@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Canadian first-time home buyer calculator. Estimate FHSA savings, Home Buyers' Plan (HBP) RRSP withdrawal, tax credits, land transfer tax rebates, CMHC insurance, and minimum down payment for every province.">
+    <meta name="keywords" content="first-time home buyer Canada, FHSA calculator, Home Buyers Plan, HBP, RRSP, land transfer tax rebate, CMHC insurance, minimum down payment, First-Time Home Buyer Tax Credit, Canadian mortgage 2025">
+    <meta name="author" content="DarnOsint">
+    <meta property="og:title" content="Canadian First-Time Home Buyer Guide 2025 | Free FHSA & Incentive Calculator">
+    <meta property="og:description" content="Calculate your FHSA room, HBP withdrawal, tax credits, land transfer tax rebates, CMHC insurance, and total upfront costs — free, no sign-up.">
+    <meta property="og:type" content="website">
+    <title>Canadian First-Time Home Buyer Guide 2025 | Free FHSA & Incentive Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Canadian First-Time Home Buyer Guide</h1>
+            <p class="subtitle">Calculate your incentives, costs, and savings — 100% free, runs in your browser</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Input Section -->
+        <section class="card" id="input-section">
+            <h2>Your Details</h2>
+            <form id="calculator-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="province">Province / Territory</label>
+                        <select id="province" required>
+                            <option value="">— Select —</option>
+                            <option value="AB">Alberta</option>
+                            <option value="BC">British Columbia</option>
+                            <option value="MB">Manitoba</option>
+                            <option value="NB">New Brunswick</option>
+                            <option value="NL">Newfoundland and Labrador</option>
+                            <option value="NS">Nova Scotia</option>
+                            <option value="NT">Northwest Territories</option>
+                            <option value="NU">Nunavut</option>
+                            <option value="ON">Ontario</option>
+                            <option value="PE">Prince Edward Island</option>
+                            <option value="QC">Quebec</option>
+                            <option value="SK">Saskatchewan</option>
+                            <option value="YT">Yukon</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="home-price">Home Purchase Price ($)</label>
+                        <input type="number" id="home-price" min="0" step="1000" placeholder="500000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="income">Annual Gross Income ($)</label>
+                        <input type="number" id="income" min="0" step="1000" placeholder="80000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="savings">Current Savings for Down Payment ($)</label>
+                        <input type="number" id="savings" min="0" step="1000" placeholder="50000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fhsa-years">Years You've Had an FHSA (0–5)</label>
+                        <input type="number" id="fhsa-years" min="0" max="5" step="1" placeholder="1" value="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rrsp-balance">RRSP Balance Available for HBP ($)</label>
+                        <input type="number" id="rrsp-balance" min="0" step="1000" placeholder="30000" value="0">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-calculate">Calculate</button>
+            </form>
+        </section>
+
+        <!-- Results Section -->
+        <section class="card hidden" id="results-section">
+            <h2>Your Results</h2>
+
+            <!-- Down Payment -->
+            <div class="result-block">
+                <h3>Minimum Down Payment</h3>
+                <p class="result-note">5% on the first $500,000 &bull; 10% on $500,001–$1,500,000</p>
+                <div class="result-row">
+                    <span>Minimum Down Payment Required</span>
+                    <span class="result-value" id="res-min-down">—</span>
+                </div>
+                <div class="result-row">
+                    <span>Your Savings</span>
+                    <span class="result-value" id="res-savings">—</span>
+                </div>
+                <div class="result-row">
+                    <span>Down Payment Shortfall / Surplus</span>
+                    <span class="result-value" id="res-down-diff">—</span>
+                </div>
+            </div>
+
+            <!-- FHSA -->
+            <div class="result-block">
+                <h3>First Home Savings Account (FHSA)</h3>
+                <p class="result-note">$8,000 / year &bull; $40,000 lifetime maximum &bull; Tax-deductible contributions</p>
+                <div class="result-row">
+                    <span>Estimated FHSA Contribution Room</span>
+                    <span class="result-value" id="res-fhsa-room">—</span>
+                </div>
+                <div class="result-row">
+                    <span>Potential Tax Deduction (at your marginal rate)</span>
+                    <span class="result-value" id="res-fhsa-deduction">—</span>
+                </div>
+            </div>
+
+            <!-- HBP -->
+            <div class="result-block">
+                <h3>Home Buyers' Plan (HBP)</h3>
+                <p class="result-note">Withdraw up to $60,000 from your RRSP tax-free &bull; Repay over 15 years</p>
+                <div class="result-row">
+                    <span>Eligible HBP Withdrawal</span>
+                    <span class="result-value" id="res-hbp">—</span>
+                </div>
+                <div class="result-row">
+                    <span>Annual HBP Repayment (over 15 years)</span>
+                    <span class="result-value" id="res-hbp-repay">—</span>
+                </div>
+            </div>
+
+            <!-- Tax Credit -->
+            <div class="result-block">
+                <h3>First-Time Home Buyer Tax Credit (HBTC)</h3>
+                <p class="result-note">$10,000 non-refundable credit &times; 15% = $1,500 federal tax reduction</p>
+                <div class="result-row">
+                    <span>Federal Tax Credit</span>
+                    <span class="result-value" id="res-tax-credit">—</span>
+                </div>
+            </div>
+
+            <!-- Land Transfer Tax -->
+            <div class="result-block">
+                <h3>Land Transfer Tax &amp; Rebate</h3>
+                <div class="result-row">
+                    <span>Provincial Land Transfer Tax</span>
+                    <span class="result-value" id="res-ltt">—</span>
+                </div>
+                <div class="result-row">
+                    <span>First-Time Buyer Rebate</span>
+                    <span class="result-value" id="res-ltt-rebate">—</span>
+                </div>
+                <div class="result-row">
+                    <span>Net Land Transfer Tax</span>
+                    <span class="result-value" id="res-ltt-net">—</span>
+                </div>
+                <p class="result-note" id="res-ltt-note"></p>
+            </div>
+
+            <!-- CMHC Insurance -->
+            <div class="result-block">
+                <h3>CMHC Mortgage Insurance</h3>
+                <p class="result-note">Required when down payment is less than 20% of purchase price</p>
+                <div class="result-row">
+                    <span>Down Payment Percentage</span>
+                    <span class="result-value" id="res-down-pct">—</span>
+                </div>
+                <div class="result-row">
+                    <span>CMHC Insurance Premium</span>
+                    <span class="result-value" id="res-cmhc">—</span>
+                </div>
+                <div class="result-row">
+                    <span>CMHC Rate Applied</span>
+                    <span class="result-value" id="res-cmhc-rate">—</span>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="result-block summary-block">
+                <h3>Total Upfront Cost Summary</h3>
+                <div class="result-row">
+                    <span>Down Payment (your savings, capped at price)</span>
+                    <span class="result-value" id="res-summary-down">—</span>
+                </div>
+                <div class="result-row">
+                    <span>CMHC Insurance (added to mortgage if applicable)</span>
+                    <span class="result-value" id="res-summary-cmhc">—</span>
+                </div>
+                <div class="result-row">
+                    <span>Net Land Transfer Tax</span>
+                    <span class="result-value" id="res-summary-ltt">—</span>
+                </div>
+                <div class="result-row total-row">
+                    <span>Estimated Total Upfront Cash Needed</span>
+                    <span class="result-value" id="res-summary-total">—</span>
+                </div>
+                <div class="result-row savings-row">
+                    <span>Total Incentive Savings (HBTC + LTT Rebate)</span>
+                    <span class="result-value" id="res-summary-savings">—</span>
+                </div>
+            </div>
+
+            <button class="btn-reset" id="btn-reset">Reset &amp; Start Over</button>
+        </section>
+
+        <!-- Info Section -->
+        <section class="card info-section">
+            <h2>About This Guide</h2>
+            <p>This calculator covers the main federal and provincial programs for Canadian first-time home buyers:</p>
+            <ul>
+                <li><strong>FHSA</strong> — The First Home Savings Account lets you save up to $40,000 tax-free for your first home.</li>
+                <li><strong>HBP</strong> — The Home Buyers' Plan lets you withdraw up to $60,000 from your RRSP tax-free.</li>
+                <li><strong>HBTC</strong> — The First-Time Home Buyer Tax Credit provides a $1,500 federal tax reduction.</li>
+                <li><strong>Land Transfer Tax Rebates</strong> — Several provinces offer partial or full rebates for first-time buyers.</li>
+                <li><strong>CMHC Insurance</strong> — Mandatory mortgage insurance when your down payment is below 20%.</li>
+            </ul>
+            <p class="disclaimer">Disclaimer: This tool provides estimates only. Consult a qualified mortgage broker, financial advisor, or lawyer for advice specific to your situation. Rates and rules may change.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 DarnOsint &middot; <a href="https://github.com/DarnOsint/canada-first-home-buyer-guide" target="_blank" rel="noopener">GitHub</a> &middot; MIT License</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
